@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserPulse | User Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>UserPulse</h1>
+                    <span class="brand-subtitle">Enterprise User Management System</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div class="api-status" id="apiStatusBadge">
+                    <span class="status-indicator online"></span>
+                    <span id="apiStatusText">System Online</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="dashboard-container">
+        <!-- Stats Row -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-wrapper indigo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Users</p>
+                    <h3 class="stat-value" id="statTotalUsers">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper emerald">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Database Status</p>
+                    <h3 class="stat-value text-emerald">Connected</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper purple">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Database Engine</p>
+                    <h3 class="stat-value">MySQL 8.0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Form & Table Grid -->
+        <div class="content-grid">
+            <!-- Left Column: User Registration / Edit Form -->
+            <aside class="card form-card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h2 id="formTitle">Add New User</h2>
+                        <p class="card-subtitle" id="formSubtitle">Enter user details below.</p>
+                    </div>
+                    <span class="badge" id="formModeBadge">Create Mode</span>
+                </div>
+
+                <form id="userForm" novalidate>
+                    <input type="hidden" id="userId" value="">
+
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="userName">Full Name <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="text" id="userName" name="name" placeholder="Enter full name" autocomplete="name" required>
+                        </div>
+                        <small class="field-error" id="nameError"></small>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="userEmail">Email Address <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="email" id="userEmail" name="email" placeholder="Enter email address" autocomplete="email" required>
+                        </div>
+                        <small class="field-error" id="emailError"></small>
+                    </div>
+
+                    <!-- Phone Number Field -->
+                    <div class="form-group">
+                        <label for="userPhone">Phone Number <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="tel" id="userPhone" name="phone" placeholder="Enter phone number" maxlength="10" autocomplete="tel" required>
+                        </div>
+                        <small class="field-hint">Must contain exactly 10 digits</small>
+                        <small class="field-error" id="phoneError"></small>
+                    </div>
+
+                    <!-- Form Action Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span class="btn-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </span>
+                            <span id="submitBtnText">Add User</span>
+                        </button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary hidden">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Right Column: Users List Table -->
+            <section class="card table-card">
+                <div class="card-header table-header">
+                    <div>
+                        <h2>Users Directory</h2>
+                        <p class="card-subtitle">Real-time records from MySQL database</p>
+                    </div>
+                    <div class="table-controls">
+                        <!-- Search Bar -->
+                        <div class="search-box">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search by name, email, or phone...">
+                            <button type="button" id="clearSearchBtn" class="clear-search hidden">&times;</button>
+                        </div>
+                        <button id="refreshBtn" class="btn btn-icon-only" title="Refresh Users List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container with custom scrollbar -->
+                <div class="table-responsive">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th style="width: 160px; text-align: center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Populated dynamically via script.js -->
+                        </tbody>
+                    </table>
+
+                    <!-- Loading State -->
+                    <div id="tableLoading" class="table-state hidden">
+                        <div class="spinner"></div>
+                        <p>Loading users from database...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="tableEmpty" class="table-state hidden">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="23" y1="11" x2="17" y2="11"></line>
+                            </svg>
+                        </div>
+                        <h3>No Users Found</h3>
+                        <p>Get started by adding your first user in the form on the left.</p>
+                    </div>
+                </div>
+
+                <!-- Table Footer -->
+                <div class="card-footer">
+                    <span id="recordCountInfo">Showing 0 users</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop hidden" id="deleteModal">
+        <div class="modal-card">
+            <div class="modal-icon-danger">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+            </div>
+            <h3>Delete User</h3>
+            <p>Are you sure you want to delete <strong id="deleteTargetName">this user</strong>? This action will permanently remove the record from MySQL database.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
