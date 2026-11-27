@@ -1,8 +1,6 @@
-# 🚀 UserPulse - Enterprise User Management System
+# 🚀 User Management System
 
-A full-stack, enterprise-grade User Management System built with **Java**, **Spring Boot 3**, **Spring Data JPA**, **Hibernate**, **MySQL 8.0**, and a **Vanilla JavaScript** frontend dashboard.
-
-Designed following clean software architecture principles for technical interview evaluation.
+A full-stack User Management System built with **Java**, **Spring Boot**, **MySQL**, **HTML**, **CSS**, and **JavaScript**.
 
 ---
 
@@ -18,56 +16,39 @@ Designed following clean software architecture principles for technical intervie
 9. [REST API Documentation](#-rest-api-documentation)
 10. [Validation Rules](#-validation-rules)
 11. [Testing & Verification](#-testing--verification)
-12. [Interview Presentation Highlights](#-interview-presentation-highlights)
 
 ---
 
 ## 🌟 Project Overview
 
-UserPulse delivers end-to-end user lifecycle management (Create, Read, Update, Delete) with:
-- **Clean Architecture**: Controller-Service-Repository separation of concerns.
-- **Data Transfer Objects (DTOs)**: Decoupled API contracts with Bean Validation annotations.
-- **Robust Exception Handling**: Centralized `@RestControllerAdvice` mapping domain exceptions to RFC 7807 compliant JSON error structures.
-- **Relational Integrity**: MySQL database schema auto-generated and updated via Hibernate ORM.
-- **Modern UI/UX**: Lightweight vanilla JavaScript dashboard utilizing asynchronous `fetch()` API calls, real-time input validation, responsive grid layouts, and custom confirmation modals.
+This project implements complete CRUD functionality (Create, Read, Update, Delete) for user management:
+- **Clean Architecture**: Controller, Service, and Repository layers.
+- **REST APIs**: Standard RESTful endpoints with proper HTTP status codes.
+- **Database Integration**: MySQL database with automatic table creation.
+- **Frontend Dashboard**: Clean, responsive web UI with form validation.
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Backend
-- **Java 21 / 24**
-- **Spring Boot 3.3.5**
-  - `spring-boot-starter-web` (RESTful APIs, Jackson JSON serialization, embedded Tomcat)
-  - `spring-boot-starter-data-jpa` (Hibernate ORM, Spring Data repositories)
-  - `spring-boot-starter-validation` (Jakarta Bean Validation API)
-  - `mysql-connector-j` (MySQL JDBC Driver)
-- **Apache Maven 3.9+** (Dependency management & packaging)
-
-### Database
-- **MySQL 8.0+**
-  - Database name: `user_management_db`
-  - Table: `users` (managed via Hibernate `spring.jpa.hibernate.ddl-auto=update`)
-
-### Frontend
-- **HTML5** (Semantic layout, responsive viewports)
-- **CSS3** (Modern CSS variables, Flexbox & CSS Grid, responsive design, sleek cards, toast animations)
-- **Vanilla JavaScript (ES6+)** (Async/Await `fetch()` API, client-side validation, instant search filtering, zero external runtime JS libraries)
+- **Backend**: Java, Spring Boot, Spring Web, Spring Data JPA, Hibernate, Maven
+- **Database**: MySQL
+- **Frontend**: HTML, CSS, JavaScript
 
 ---
 
 ## ✨ Key Features
 
-- **Create User**: Register user with name, unique email address, and 10-digit phone number.
-- **Read Users**: Real-time directory table displaying user ID badges, initials avatar, name, email, phone number, and action buttons.
-- **Update User**: Select any user to populate form fields into "Edit Mode", modify details with email collision prevention, and commit changes.
-- **Delete User**: Secure deletion with modal confirmation dialog to prevent accidental data loss.
-- **Live Search & Filter**: Real-time client-side search across names, emails, phone numbers, and IDs.
-- **Top Metric Cards**: Summary metrics showing total user counts and database engine status.
-- **Dual-Layer Validation**:
-  - *Client-side*: Real-time form checks before dispatching HTTP requests.
-  - *Server-side*: Jakarta Bean Validation annotations (`@NotBlank`, `@Email`, `@Pattern`) and Spring Data unique index constraints.
-- **Toast Notifications**: Interactive feedback toasts for successful creations, updates, deletions, and error warnings.
+- **Create User**: Add new user with Name, Email, and Phone Number.
+- **Read Users**: Display all users in a table with ID, Name, Email, Phone Number, and Actions.
+- **Update User**: Edit existing user details with pre-filled form.
+- **Delete User**: Delete user with confirmation dialog.
+- **Search & Filter**: Search users by name, email, or phone.
+- **Form Validation**:
+  - Name cannot be empty.
+  - Valid email format.
+  - Exactly 10-digit phone number.
+  - Prevent duplicate email addresses.
 
 ---
 
@@ -389,4 +370,4 @@ When demonstrating this project in your technical interview:
 2. **DTO Pattern**: Explain that entities should not be directly exposed over REST APIs to avoid leaking internal database structures or allowing mass assignment attacks.
 3. **Transaction Management**: Point out `@Transactional` on the service layer, ensuring atomic rollbacks if an operation fails.
 4. **Exception Handling**: Emphasize how `GlobalExceptionHandler` converts business exceptions (`ResourceNotFoundException`, `EmailAlreadyExistsException`) and validation errors into consistent, client-friendly JSON error objects without exposing internal stack traces.
-5. **Modern Vanilla JavaScript**: Emphasize that the frontend is built cleanly without heavyweight framework overhead, using the standard Fetch API, async/await, and event-driven DOM manipulation.
+5. **Clean JavaScript (Fetch API)**: Emphasize that the frontend is built using standard JavaScript Fetch API, async/await, and event-driven DOM manipulation without unnecessary third-party libraries.

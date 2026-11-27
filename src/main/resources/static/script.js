@@ -1,6 +1,6 @@
 /**
- * UserPulse - Enterprise User Management System
- * Vanilla JavaScript Frontend Architecture using Fetch API
+ * User Management System
+ * Frontend logic using JavaScript Fetch API
  */
 
 // Global State
